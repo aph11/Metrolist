@@ -55,7 +55,6 @@ jobs:
       contents: read
     with:
       architectures: '["arm64"]'
-      app-version: ${{ needs.version.outputs.value }}
       run-verification: false
       upload-artifact: true
     secrets:
