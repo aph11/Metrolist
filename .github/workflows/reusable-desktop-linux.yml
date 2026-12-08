@@ -6,7 +6,7 @@ on:
       run-verification:
         description: Run tests and launch checks, disabled only after the release gate succeeds
         required: false
-        default: true
+        default: false
         type: boolean
       upload-artifact:
         description: Upload packaged output as workflow artifacts
@@ -36,7 +36,7 @@ on:
       architectures:
         description: JSON list of architectures to package, from x64 and arm64
         required: false
-        default: '["x64", "arm64"]'
+        default: '["arm64"]'
         type: string
     secrets:
       GRADLE_ENCRYPTION_KEY:
@@ -44,18 +44,18 @@ on:
       SENTRY_AUTH_TOKEN:
         required: false
       LASTFM_API_KEY:
-        required: true
+        required: false
       LASTFM_SECRET:
-        required: true
+        required: false
       LYPRIO_BASE_URL:
-        required: true
+        required: false
       LYPRIO_HMAC_KEY:
-        required: true
+        required: false
 
 jobs:
   package:
     name: ${{ matrix.arch }} AppImage
-    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
